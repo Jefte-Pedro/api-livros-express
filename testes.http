@@ -1,0 +1,63 @@
+### Teste 1 - GET /livros
+GET http://localhost:3000/livros
+
+### Teste 2 - POST /livros
+POST http://localhost:3000/livros
+Content-Type: application/json
+
+{
+  "titulo": "A Sociedade do Anel",
+  "autor": "J. R. R. Tolkien",
+  "ano": 1954,
+  "genero": "Fantasia"
+}
+
+### Teste 3 - GET /livros (livro novo aparece)
+GET http://localhost:3000/livros
+
+### Teste 4 - PUT /livros/2
+PUT http://localhost:3000/livros/2
+Content-Type: application/json
+
+{
+  "titulo": "O Hobbit — Edição revisada",
+  "autor": "J. R. R. Tolkien",
+  "ano": 1937,
+  "genero": "Fantasia"
+}
+
+### Teste 5 - GET /livros (dados atualizados)
+GET http://localhost:3000/livros
+
+### Teste 6 - DELETE /livros/3
+DELETE http://localhost:3000/livros/3
+
+### Teste 7 - GET /livros (livro 3 sumiu)
+GET http://localhost:3000/livros
+
+### Teste 8 - PUT /livros/9999 (esperado 404)
+PUT http://localhost:3000/livros/9999
+Content-Type: application/json
+
+{
+  "titulo": "O Hobbit — Edição revisada",
+  "autor": "J. R. R. Tolkien",
+  "ano": 1937,
+  "genero": "Fantasia"
+}
+
+### Teste 9 - DELETE /livros/9999 (esperado 404)
+DELETE http://localhost:3000/livros/9999
+
+### Teste 10 - POST sem autor (esperado 400)
+POST http://localhost:3000/livros
+Content-Type: application/json
+
+{
+  "titulo": "Sem autor",
+  "ano": 2000,
+  "genero": "Drama"
+}
+
+### Extra - id inválido (esperado 400)
+GET http://localhost:3000/livros/abc
